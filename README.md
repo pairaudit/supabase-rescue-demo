@@ -53,4 +53,8 @@ Sample output of a real run: [docs/SAMPLE-DIAGNOSTIC-REPORT.md](docs/SAMPLE-DIAG
 
 ## Need this for your app?
 
-Running an AI-built Supabase app? Book a 15-minute call: `<BOOKING_LINK>` · `<WEBSITE>` · `<EMAIL>`
+Running an AI-built Supabase app? **[PairAudit](https://pairaudit.com)**: 2-account staging security audits and production hardening for AI-built SaaS.
+
+- Book a 15-minute intro: <https://cal.com/trung-pairaudit/15min>
+- Website: <https://pairaudit.com>
+- Email: <trung@pairaudit.com>

@@ -19,7 +19,7 @@ Rules: read AGENTS.md and docs/TASK-SPEC.md first. One step per session. Tick a 
 ## Notes for next session
 - S4/S5 done on `main`. Evidence in `.harness-logs/acceptance.txt` (gitignored). A4 caveats: literal `gitleaks dir .` reports leaks only in gitignored local files (.env.local, a startup log, since deleted); scanning the tracked tree (`git archive main`) says "no leaks found"; `gitleaks git .` says "no leaks found". `git ls-files | grep -i env` also lists `scripts/write-env.mjs` (name required by the spec).
 - S6 done: Next.js page + `verify.yml`, committed on `vulnerable` (6da5c03) and merged into `main`. `npm run build` passes and `GET /` returns 200; the sign-in flow was not clicked in a browser; the CI workflow has NOT run on GitHub yet.
-- Remaining for the user: fill <WEBSITE>/<EMAIL>/<BOOKING_LINK> in README, set up the GitHub push, take the 4 screenshots, post on Contra.
+- README contact placeholders filled (2026-12-12). Remaining for the user: set up the GitHub push, take the 4 screenshots, post on Contra.
 - S3 done on branch `main` (A2 passed: `SUMMARY state=main exploited=0/6 blocked=6/6 inconclusive=0`, exit 0). Branch `main` did not exist (loop session had left only `vulnerable`), so `main` was created from `vulnerable` at 7e5ddff; both now exist.
 - Positive controls on main (not part of verify.mjs): bob reads own 3 invoices; alice revenue own org 60000; admin-export alice 200 (only org_alpha), bob 403; signed webhook 200 marks paid; replay 200 duplicate no side effect; stale timestamp 401; wrong signature 401.
 - config change on main: auth.enable_signup=false (needs `supabase stop && start` to apply; done). admin-export uses auth.getClaims (npm:@supabase/server not tried).
