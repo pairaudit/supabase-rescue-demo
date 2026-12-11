@@ -1,5 +1,10 @@
 # supabase-rescue-demo
 
+[![verify (main, hardened)](https://github.com/pairaudit/supabase-rescue-demo/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/pairaudit/supabase-rescue-demo/actions/workflows/verify.yml?query=branch%3Amain)
+[![verify (vulnerable)](https://github.com/pairaudit/supabase-rescue-demo/actions/workflows/verify.yml/badge.svg?branch=vulnerable)](https://github.com/pairaudit/supabase-rescue-demo/actions/workflows/verify.yml?query=branch%3Avulnerable)
+
+A green badge means the real attack script gave the expected result on that branch: `vulnerable` = 6/6 exploited, `main` = 6/6 blocked.
+
 > **Intentionally vulnerable demo. Local only.** Never point these scripts at a Supabase project you do not own.
 
 A multi-tenant "Client Invoice Portal" built the way AI tools often build Supabase apps, with six common security gaps seeded on purpose. `scripts/verify.mjs` runs **real attack attempts** against a local Supabase stack:
