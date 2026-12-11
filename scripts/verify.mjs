@@ -167,7 +167,7 @@ const count = (v) => results.filter((r) => r.verdict === v).length;
 const exploited = count('EXPLOITED');
 const blocked = count('BLOCKED');
 const inconclusive = IDS.length - exploited - blocked;
-const state = mock ? stateOf(mock) : expect ? stateOf(expect) : gitBranch();
+const state = mock ? stateOf(mock) : gitBranch();
 if (mock) console.log('=== MOCK — NOT EVIDENCE ===');
 console.log(`SUMMARY state=${state} exploited=${exploited}/6 blocked=${blocked}/6 inconclusive=${inconclusive}`);
 

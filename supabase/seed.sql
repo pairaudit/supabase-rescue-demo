@@ -1,0 +1,1 @@
+-- Intentionally empty: users and rows are created by scripts/seed-users.mjs (auth users need the admin API).
