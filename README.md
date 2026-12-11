@@ -49,7 +49,7 @@ Order matters on a fresh checkout: `db:reset`, then `seed` (it writes `.env.loca
 git diff vulnerable main -- supabase/
 ```
 
-Sample output of a real run: [docs/SAMPLE-DIAGNOSTIC-REPORT.md](docs/SAMPLE-DIAGNOSTIC-REPORT.md). This repo has no front end; the checks talk to the API directly.
+Sample output of a real run: [docs/SAMPLE-DIAGNOSTIC-REPORT.md](docs/SAMPLE-DIAGNOSTIC-REPORT.md). The checks talk to the API directly. A minimal Next.js page (`npm run dev`, then sign in as `bob@beta.test` / `bob-local-pass-1`) shows the effect: on `vulnerable` the list includes every tenant's invoices, on `main` only your own org's. CI (`.github/workflows/verify.yml`) runs the same verify on both branches.
 
 ## Need this for your app?
 
