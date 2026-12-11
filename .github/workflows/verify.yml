@@ -1,0 +1,42 @@
+name: verify
+
+# Starts a LOCAL Supabase stack inside the CI runner and runs the real attack script.
+# branch `vulnerable` must show 6/6 EXPLOITED; branch `main` must show 6/6 BLOCKED.
+on:
+  push:
+    branches: [main, vulnerable]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: npm ci
+      - name: Start local Supabase
+        run: supabase start
+      - name: Reset database and seed
+        run: |
+          npm run db:reset
+          npm run seed
+      - name: Serve Edge Functions
+        run: |
+          nohup supabase functions serve --env-file .env.local > functions.log 2>&1 &
+          for i in $(seq 1 30); do grep -q "Serving functions" functions.log && break; sleep 2; done
+          cat functions.log
+      - name: Verify (expectation depends on the branch)
+        run: |
+          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          if [ "$branch" = "vulnerable" ]; then npm run verify:vuln; else npm run verify:hard; fi
+      - name: Build the sample app
+        run: npm run build
+      - if: always()
+        run: supabase stop --no-backup || true

@@ -10,6 +10,21 @@
     "seed": "node scripts/write-env.mjs && node scripts/seed-users.mjs",
     "verify": "node scripts/verify.mjs",
     "verify:vuln": "node scripts/verify.mjs --expect vulnerable",
-    "verify:hard": "node scripts/verify.mjs --expect hardened"
+    "verify:hard": "node scripts/verify.mjs --expect hardened",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.3"
   }
 }
