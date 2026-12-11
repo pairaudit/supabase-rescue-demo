@@ -36,6 +36,9 @@ writeFileSync(
     `SUPABASE_PUBLISHABLE_KEY=${pub}`,
     `SUPABASE_SECRET_KEY=${sec}`,
     `WEBHOOK_SIGNING_SECRET=${secret}`,
+    // Public by design (browser app): URL and publishable key only, never the secret key.
+    `NEXT_PUBLIC_SUPABASE_URL=${url}`,
+    `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${pub}`,
     '',
   ].join('\n'),
 );
