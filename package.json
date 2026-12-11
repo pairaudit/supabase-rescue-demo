@@ -1,0 +1,15 @@
+{
+  "name": "supabase-rescue-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Intentionally vulnerable Client Invoice Portal (Supabase) for a security case study. Local only.",
+  "scripts": {
+    "db:reset": "supabase db reset",
+    "env": "node scripts/write-env.mjs",
+    "seed": "node scripts/write-env.mjs && node scripts/seed-users.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:vuln": "node scripts/verify.mjs --expect vulnerable",
+    "verify:hard": "node scripts/verify.mjs --expect hardened"
+  }
+}
