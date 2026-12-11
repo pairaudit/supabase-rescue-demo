@@ -1,0 +1,20 @@
+# PROGRESS
+
+STATUS: IN_PROGRESS
+<!-- Allowed: IN_PROGRESS | NEEDS_USER | BLOCKED | ALL_DONE. Loop stops on the last three. -->
+
+Rules: read AGENTS.md and docs/TASK-SPEC.md first. One step per session. Tick a step only after its check passed with real output.
+
+## Steps
+- [ ] S1 (branch `vulnerable`, from main) package.json scripts, .env.example, scripts/write-env.mjs, scripts/seed-users.mjs, scripts/verify.mjs (C1..C6 real attacks, --expect, --mock). Check: `node scripts/verify.mjs --mock vulnerable` shows MOCK banner.
+- [ ] S2 (branch `vulnerable`) migrations 0001_schema.sql + 0002_vulnerable.sql, seed, vulnerable functions admin-export + billing-webhook, supabase config for functions. Check (A1): `npm run db:reset && npm run seed && npm run verify:vuln` → `SUMMARY state=vulnerable exploited=6/6 blocked=0/6 inconclusive=0`, exit 0. Commit.
+- [ ] S3 (`git switch main && git merge --ff-only vulnerable`, then build on main) 0003_hardening.sql, fixed functions, config change, docs placeholders. Check (A2): `npm run db:reset && npm run seed && npm run verify:hard` → `SUMMARY state=main exploited=0/6 blocked=6/6 inconclusive=0`, exit 0. Commit.
+- [ ] S4 A3 `git diff --stat vulnerable main`; A4 `gitleaks git .`, `gitleaks dir .`, `git ls-files | grep -i env`; A5 `npm run verify -- --mock vulnerable`. Save outputs to `.harness-logs/acceptance.txt`.
+- [ ] S5 README (C1..C6 table, placeholders) + docs/SAMPLE-DIAGNOSTIC-REPORT.md from a REAL run. Commit on main.
+- [ ] S6 (optional) minimal Next.js page + .github/workflows/verify.yml.
+
+## Blockers
+(none)
+
+## Notes for next session
+(none)

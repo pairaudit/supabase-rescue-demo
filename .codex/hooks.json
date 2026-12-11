@@ -1,0 +1,18 @@
+{
+  "description": "Local-only guard for Codex. Shares .claude/hooks/guard-local-only.mjs with Claude Code and Antigravity.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/guard-local-only.mjs\" --agent=codex",
+            "timeout": 10,
+            "statusMessage": "Checking local-only guard"
+          }
+        ]
+      }
+    ]
+  }
+}

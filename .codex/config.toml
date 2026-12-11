@@ -1,0 +1,6 @@
+# Loaded only after you trust this project in Codex.
+# Same split as Claude: strong model plans/reviews (agents in .codex/agents/), normal model builds.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"

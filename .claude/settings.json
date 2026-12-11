@@ -1,0 +1,42 @@
+{
+  "model": "opusplan",
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npm install*)",
+      "Bash(npx supabase status*)",
+      "Bash(supabase start*)",
+      "Bash(supabase stop*)",
+      "Bash(supabase status*)",
+      "Bash(supabase db reset*)",
+      "Bash(supabase functions serve*)",
+      "Bash(node scripts/*)",
+      "Bash(gitleaks *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git switch*)",
+      "Bash(git add*)",
+      "Bash(git commit*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Bash(supabase link*)",
+      "Bash(supabase db push*)",
+      "Bash(*--linked*)",
+      "Bash(*--db-url*)",
+      "Bash(git push*)",
+      "Bash(gh *)",
+      "Bash(rm -rf*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-local-only.mjs\"" }]
+      }
+    ]
+  }
+}
