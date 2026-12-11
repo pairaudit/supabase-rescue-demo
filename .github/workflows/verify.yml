@@ -6,6 +6,7 @@ on:
   push:
     branches: [main, vulnerable]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:
